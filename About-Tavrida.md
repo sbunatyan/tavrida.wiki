@@ -20,7 +20,7 @@ That's important if you are building the system that consists of many services, 
 
 Tavrida is not the only library that provides you the ability to implement async communications between services.
 But in Tavrida is based on the ideas of simplicity and purity.
-We refused from usage of libraries based on green threads (greenlet, eventlet, etc). We don't believe that you really need them. Our reasons are:
+* We refused from usage of libraries based on green threads (greenlet, eventlet, etc). We don't believe that you really need them. Our reasons are:
 	1. Linux kernel can manage with context switching much more efficiently than any libraries
 	2. When you have lots of services it's important for you to have as much simple logs as it's possible. When all operations are executing sequentially it's much easier to read logs and investigate requests chain.
 	3. Monitoring of multiples processes, load balancing of multiple processes is more simple if you don't think about the context switching in your code and rely on your operational system. If your service can't take a load then you just start more instances. Such approach is predictable and it's easy to calculate how many instances you need.
@@ -29,7 +29,7 @@ We refused from usage of libraries based on green threads (greenlet, eventlet, e
 Maybe if the future there will occur the implementation of Tavrida with green threads. But not now. Currently we are satisfied with what we have.
 
 
-The next thing that differs Tavrida from, for example nameko, it that we don't use callbacks. We believe that request handlers must be as pure as it's possible.
+* The next thing that differs Tavrida from, for example nameko, it that we don't use callbacks. We believe that request handlers must be as pure as it's possible.
 Callbacks are the objects that exist in the process memory during the process live, and therefore they could be modified. When you have complicated logic, big project and large team (especially distributed team) you can't be positive about the modifications of code that are happening in run-time, about bugs. So, in Tavrida, controllers and handlers are created each time the request comes. Also, the request routing is based on service and handler names, not on the objects in the memory. For example, if you have request handler "service.handler" your AMQP message will be transported to the handler that has the same registered name, even if the real function name differs (say, it's "my_function"). And this handler will be constructed for each request separately, the function objects are created on request receive and destroyed on response sending. It does not exist between calls.
 Such approach maximizes your confidence that multiple instances of your service are working in the same way and their handlers are absolutely similar.
 
