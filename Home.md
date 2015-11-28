@@ -19,7 +19,7 @@ Service Hello
             # publish notification
 		    proxy.publish(param="hello publication")
               
-                    return {"key": "value"}
+            return {"key": "value"}
 
 		@dispatcher.rpc_method(service="test_hello", method="hello_with_error")
 		def hello_with_error(self, request, proxy, param):
