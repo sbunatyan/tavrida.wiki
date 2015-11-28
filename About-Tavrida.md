@@ -26,7 +26,7 @@ But in Tavrida is based on the ideas of simplicity and purity.
 	3. Monitoring of multiples processes, load balancing of multiple processes is more simple if you don't think about the context switching in your code and rely on your operational system. If your service can't take a load then you just start more instances. Such approach is predictable and it's easy to calculate how many instances you need.
 
 
-Maybe if the future there will occur the implementation of Tavrida with green threads. But not now. Currently we are satisfied with what we have.
+Maybe in the future there will occur the implementation of Tavrida with green threads, but not now. Currently we are satisfied with what we have.
 
 
 * The next thing that differs Tavrida from, for example nameko, it that we don't use callbacks. We believe that request handlers must be as pure as it's possible.
