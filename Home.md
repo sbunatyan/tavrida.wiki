@@ -1,4 +1,4 @@
-**Tavrida** is an implementations RPC + Pub/Sub over AMQP. Actually over RabbitMQ.
+**Tavrida** is a library for implementation RPC + Pub/Sub over AMQP. Actually over RabbitMQ.
 
 ### The brief example of how services on Tavrida look like:
 
