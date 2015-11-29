@@ -21,7 +21,7 @@ That's important if you are building the system that consists of many services, 
 Tavrida is not the only library that provides you the ability to implement async communications between services.
 But in Tavrida is based on the ideas of simplicity and purity.
 * We refused from usage of libraries based on green threads (greenlet, eventlet, etc). We don't believe that you really need them. Our reasons are:
-	1. Linux kernel can manage with context switching much more efficiently than any libraries
+	1. Linux kernel can manage with context switching much more efficiently than any library
 	2. When you have lots of services it's important for you to have as much simple logs as it's possible. When all operations are executing sequentially it's much easier to read logs and investigate requests chain.
 	3. Monitoring of multiples processes, load balancing of multiple processes is more simple if you don't think about the context switching in your code and rely on your operational system. If your service can't take a load then you just start more instances. Such approach is predictable and it's easy to calculate how many instances you need.
 
