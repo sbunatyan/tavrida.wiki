@@ -37,7 +37,7 @@ Service World
 	@dispatcher.rpc_service("test_world")
 	class WorldController(service.ServiceController):
 
-		@dispatcher.rpc_method(method="world")
+		@dispatcher.rpc_method(service="test_world", method="world")
 		def world(self, request, proxy, param):
 		    print "---- request to world------"
 			# call ho hello
