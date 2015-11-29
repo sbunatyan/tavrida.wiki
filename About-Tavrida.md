@@ -35,7 +35,7 @@ Such approach maximizes your confidence that all of the multiple instances of yo
 
 
 ### Who uses Tavrida?
-In Mirantis we use Tavrida on the Telstra project. Out system is built on microservice architecture and therefore we need scalable, pure and simple tool for services communication.
+In Mirantis we use Tavrida on the project, where out system is built on microservice architecture and therefore we need scalable, pure and simple tool for services communication.
 
 
 ### Where can I get Tavrida?
